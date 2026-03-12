@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message Integrity Checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page-shell">
+<header class="hero">
+<div class="hero-copy">
+<p class="eyebrow">Integrity Simulation Console</p>
+<h1>Message Integrity Checker</h1>
+<p class="subtitle">Generate a digest, package the payload, and verify whether the received message stayed intact during transmission.</p>
+</div>
+<div class="hero-metrics" aria-label="Integrity overview">
+<article class="metric-card">
+<span class="metric-label">Digest Modes</span>
+<strong class="metric-value">MD5 / SHA-1</strong>
+<span class="metric-note">Switch between two classic hash functions.</span>
+</article>
+<article class="metric-card">
+<span class="metric-label">Packet Format</span>
+<strong class="metric-value">Structured JSON</strong>
+<span class="metric-note">Carries message, digest, and algorithm metadata.</span>
+</article>
+</div>
+</header>
+
+<main class="workspace">
+<section class="panel sender-panel" aria-labelledby="senderTitle">
+<div class="panel-header">
+<div>
+<p class="panel-kicker">Sender Terminal</p>
+<h2 id="senderTitle">Compose and seal the payload</h2>
+</div>
+<div class="panel-badge-group">
+<span class="panel-meta">Algorithm</span>
+<span class="status-pill neutral" id="selectedAlgorithmBadge">MD5</span>
+</div>
+</div>
+
+<label class="field-label" for="senderMessage">Plaintext message</label>
+<textarea id="senderMessage" placeholder="Type the message to protect before transmission."></textarea>
+
+<fieldset class="algo-switch">
+<legend class="field-label">Hashing algorithm</legend>
+<label class="algo-option">
+<input type="radio" name="algo" value="md5" checked>
+<span>MD5</span>
+</label>
+<label class="algo-option">
+<input type="radio" name="algo" value="sha1">
+<span>SHA-1</span>
+</label>
+</fieldset>
+
+<div class="action-row">
+<button type="button" class="primary-button" id="generateButton">Generate Integrity Digest</button>
+<button type="button" class="secondary-button" id="sendButton">Transmit Data</button>
+</div>
+
+<section class="preview-card" aria-labelledby="packetPreviewTitle">
+<div class="preview-header">
+<div>
+<p class="panel-kicker">Packet Preview</p>
+<h3 id="packetPreviewTitle">Outbound packet</h3>
+</div>
+<span class="status-pill neutral" id="senderStatus">Awaiting input</span>
+</div>
+<pre id="packetPreview" class="packet-preview">Generate a digest to build the outbound packet.</pre>
+</section>
+</section>
+
+<section class="panel receiver-panel" aria-labelledby="receiverTitle">
+<div class="panel-header">
+<div>
+<p class="panel-kicker">Receiver Terminal</p>
+<h2 id="receiverTitle">Inspect and verify delivery</h2>
+</div>
+<span class="status-pill neutral" id="receiverStatus">Ready</span>
+</div>
+
+<label class="field-label" for="receiverPacket">Received packet content</label>
+<textarea id="receiverPacket" placeholder="The transmitted packet will appear here. You can edit it to simulate tampering."></textarea>
+
+<div class="action-row single-action">
+<button type="button" class="primary-button" id="verifyButton">Verify Integrity</button>
+</div>
+
+<section class="results-card hidden" id="casesContainer" aria-labelledby="resultTitle">
+<div class="preview-header">
+<div>
+<p class="panel-kicker">Verification Report</p>
+<h3 id="resultTitle">Awaiting verification</h3>
+</div>
+<span class="status-pill neutral" id="verificationBadge">No result</span>
+</div>
+
+<p class="result-summary" id="resultSummary">Run verification to compare the transmitted digest against a newly computed digest.</p>
+
+<div class="digest-box">
+<article class="digest-card">
+<p class="digest-title">Algorithm</p>
+<p id="algorithmUsed" class="digest-value">-</p>
+</article>
+<article class="digest-card">
+<p class="digest-title">Received Digest</p>
+<p id="receivedMD" class="digest-value">-</p>
+</article>
+<article class="digest-card">
+<p class="digest-title">Computed Digest</p>
+<p id="computedMD" class="digest-value">-</p>
+</article>
+</div>
+</section>
+</section>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
